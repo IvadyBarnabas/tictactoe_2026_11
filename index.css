@@ -1,42 +1,74 @@
-*{
-    box-sizing: border-box;
+
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
-main{
-    max-width: calc(10vw * 3 + 10px * 2);
-    margin:auto;
+
+body {
+    font-family: "Times New Roman", serif;
+    background-color: white;
 }
-header{
-    text-align: center;
+
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
-article{
-    text-align: center;
-    background-color: lightgray;
+
+header {
+    margin: 20px 0 24px;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.jatekter {
+    display: grid;
+    grid-template-columns: repeat(3, 122px);
+    grid-template-rows: repeat(3, 123px);
+    gap: 7px;
+}
+
+.block {
     border: 1px solid black;
-    border-radius: 10px;
-    margin:auto
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 96px;
+    font-family: "Times New Roman", serif;
+    cursor: pointer;
 }
-.jatekter{
-    max-width: calc(10vw * 3 + 10px * 2);
-    margin:auto;
-    display:grid;
-    grid-template-columns: repeat(3, 10vw);
-    grid-template-rows: repeat(3, 10vw);
-    gap: 10px;
+#kiiras {
+    margin-top: 10px;
+    font-size: 20px;
+    text-align: center;
 }
-.block{
+#ujjatek {
+    margin-top: 20px;
+    padding: 8px 20px;
+    font-family: inherit;
+    font-size: 16px;
     background-color: white;
     border: 1px solid black;
-    border-radius: 10px;
-}
-#ujjatek{
-    text-align: center;
-    margin: 10px;
-    border: 1px solid black;
-    background-color: lightgray;
-    border-radius: 10px;
-    padding: 5px;
     cursor: pointer;
+}
 
+#ujjatek:hover {
+    background-color: #eeeeee;
+}
+
+footer {
+    margin-top: 17px;
+    font-size: 16px;
+    text-align: center;
 }
