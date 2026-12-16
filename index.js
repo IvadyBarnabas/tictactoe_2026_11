@@ -1,13 +1,15 @@
+
 const kiIrasElem = document.getElementById("kiiras");
 const ujJatekGomb = document.getElementById("ujjatek");
-const jatekTerElem = document.getElementsByClassName("jatekter")
-let szamlalo = 0;  
+const jatekTerElem = document.getElementsByClassName("jatekter");
+
+let szamlalo = 0;
 let kovetkezoJatekos = "X";
-const lista=["","","","","","","","",""];
+let jatekVege = false;
 
+const lista = ["","","","","","","","",""];
 
-
-ujJatekGomb.addEventListener("click" , ujJatekGombraKatt);
+ujJatekGomb.addEventListener("click", ujJatekGombraKatt);
 
 function ujJatekGombraKatt(){
     const htmlKod = `
@@ -39,24 +41,43 @@ function ujJatekGombraKatt(){
     kovetkezoJatekos = "X";
     kiIrasElem.textContent = kovetkezoJatekos + " következik";
     szamlalo = 0;
+    jatekVege = false;
 }
 
-function gombraKatt(event) { 
+function gombraKatt(event) {
     const gomb = event.target;
-    if (gomb.textContent === "") {
-        gomb.textContent = kovetkezoJatekos;
-        console.log(gomb.id)
-        lista[gomb.id]=kovetkezoJatekos;
-        console.log(lista)
-        szamlalo +=1;
-        console.log(szamlalo)
-        if (kovetkezoJatekos === "X") {
-            kovetkezoJatekos = "O";
-        }else {
-            kovetkezoJatekos = "X";
-        }
-        kiIrasElem.textContent = kovetkezoJatekos + " következik";
-    }    
-        
-}
 
+    if (gomb.textContent === "" && jatekVege === false) {
+        gomb.textContent = kovetkezoJatekos;
+        lista[gomb.id] = kovetkezoJatekos;
+        szamlalo++;
+
+        if (
+            (lista[0] === kovetkezoJatekos && lista[1] === kovetkezoJatekos && lista[2] === kovetkezoJatekos) ||
+            (lista[3] === kovetkezoJatekos && lista[4] === kovetkezoJatekos && lista[5] === kovetkezoJatekos) ||
+            (lista[6] === kovetkezoJatekos && lista[7] === kovetkezoJatekos && lista[8] === kovetkezoJatekos) ||
+            (lista[0] === kovetkezoJatekos && lista[3] === kovetkezoJatekos && lista[6] === kovetkezoJatekos) ||
+            (lista[1] === kovetkezoJatekos && lista[4] === kovetkezoJatekos && lista[7] === kovetkezoJatekos) ||
+            (lista[2] === kovetkezoJatekos && lista[5] === kovetkezoJatekos && lista[8] === kovetkezoJatekos) ||
+            (lista[0] === kovetkezoJatekos && lista[4] === kovetkezoJatekos && lista[8] === kovetkezoJatekos) ||
+            (lista[2] === kovetkezoJatekos && lista[4] === kovetkezoJatekos && lista[6] === kovetkezoJatekos)
+        ) {
+            kiIrasElem.textContent = kovetkezoJatekos + " nyert!";
+            jatekVege = true;
+        }
+
+        else if (szamlalo === 9) {
+            kiIrasElem.textContent = "Döntetlen!";
+            jatekVege = true;
+        }
+
+        else {
+            if (kovetkezoJatekos === "X") {
+                kovetkezoJatekos = "O";
+            } else {
+                kovetkezoJatekos = "X";
+            }
+            kiIrasElem.textContent = kovetkezoJatekos + " következik";
+        }
+    }
+}
